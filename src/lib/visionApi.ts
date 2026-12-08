@@ -1,4 +1,4 @@
-import { apiUrl, requestJson, sendJson } from "@/lib/api"
+import { getApiUrl, requestJson, sendJson } from "@/lib/api"
 
 export type ClassMetrics = { name: string; precision: number; recall: number; f1: number; support: number }
 
@@ -48,7 +48,7 @@ export const fetchModels = () => requestJson<ModelCard[]>("/api/models")
 
 export const fetchModel = (id: string) => requestJson<ModelCard>(`/api/models/${id}`)
 
-export const sampleUrl = (id: string, file: string) => `${apiUrl}/api/models/${id}/samples/${file}`
+export const sampleUrl = (id: string, file: string) => `${getApiUrl()}/api/models/${id}/samples/${file}`
 
 export function predictFile(id: string, file: File) {
   const form = new FormData()
@@ -56,15 +56,16 @@ export function predictFile(id: string, file: File) {
   return requestJson<Prediction>(`/api/models/${id}/predict`, { method: "POST", body: form })
 }
 
-export const predictSample = (id: string, sample: string) => sendJson<Prediction>(`/api/models/${id}/predict`, "POST", { sample })
+export const predictSample = (id: string, sample: string) =>
+  sendJson<Prediction>(`/api/models/${id}/predict`, "POST", { sample })
 
 export const percent = (value: number, digits = 1) => `${(value * 100).toFixed(digits)}%`
 
-// Where each model's tool lives in the dashboard.
+// Canonical EIR routes for each vision classifier
 export const toolRoutes: Record<string, string> = {
-  pneumonia: "/dashboard/pulmonology/chest-xray",
-  brain: "/dashboard/neurology/scan-analyzer",
-  breast: "/dashboard/radiology/breast-ultrasound",
-  blood: "/dashboard/pathology/cell-classification",
-  skin: "/dashboard/dermatology/skin-lesion",
+  brain: "/imaging?modality=brain",
+  pneumonia: "/imaging?modality=pneumonia",
+  breast: "/imaging?modality=breast",
+  blood: "/imaging?modality=blood",
+  skin: "/imaging?modality=skin",
 }

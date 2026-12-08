@@ -41,6 +41,6 @@ export const scoreRisk = (id: string, inputs: RiskInputs, signal?: AbortSignal) 
   sendJson<RiskResult>(`/api/risk/${id}/predict`, "POST", { inputs }, signal)
 
 export const riskRoutes: Record<string, string> = {
-  heart: "/dashboard/cardiology/risk-prediction",
-  stroke: "/dashboard/neurology/stroke-risk",
+  heart: "/risk?model=heart",
+  stroke: "/risk?model=stroke",
 }

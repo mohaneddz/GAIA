@@ -33,10 +33,38 @@ export type EegWindow = {
   metrics: EegMetrics
 }
 
+export type EcgParams = {
+  duration?: number
+  fs?: number
+  hr?: number
+  hrv?: number
+  seed?: number
+}
+
+export type EegParams = {
+  duration?: number
+  fs?: number
+  seed?: number
+}
+
 export type ChatTurn = { role: "user" | "assistant"; content: string }
 
-export const fetchEcg = (signal?: AbortSignal) => requestJson<EcgWindow>("/api/ecg", { signal })
-export const fetchEeg = (signal?: AbortSignal) => requestJson<EegWindow>("/api/eeg", { signal })
+function toQuery(params?: Record<string, number | undefined>) {
+  if (!params) return ""
+  const search = new URLSearchParams()
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && !Number.isNaN(value)) search.set(key, String(value))
+  }
+  const str = search.toString()
+  return str ? `?${str}` : ""
+}
+
+export const fetchEcg = (signal?: AbortSignal, params?: EcgParams) =>
+  requestJson<EcgWindow>(`/api/ecg${toQuery(params)}`, { signal })
+
+export const fetchEeg = (signal?: AbortSignal, params?: EegParams) =>
+  requestJson<EegWindow>(`/api/eeg${toQuery(params)}`, { signal })
+
 export const fetchHealth = () => requestJson<{ status: string; chat: boolean }>("/api/health")
 
 export const sendChat = async (messages: ChatTurn[], addedFeatures: string[]) =>
