@@ -1,37 +1,22 @@
-# GAIA roadmap
+# EIR Roadmap (formerly GAIA)
 
-GAIA started as a 6-hour hackathon UI: about 40 routed pages, most of them hardcoded "AI results" or empty stubs. The goal now is a clinical imaging workstation where every tool on screen is backed by a model or computation that actually runs, and nothing appears twice.
+EIR evolved from a 6-hour hackathon prototype ("GAIA / AI4HEALTH") into a cohesive, model-backed medical AI desktop workspace. Every primary view is backed by real local ONNX inference, logistic risk scoring, synthetic signal math, SQLite persistence, or the server-side Groq assistant.
 
-## Principles
+## Core Principles
 
-- **One tool, one page.** Each model gets exactly one home in the specialty that owns it. Pages that duplicated each other are merged or removed.
-- **Shared building blocks.** All image classifiers use one workbench component and one server endpoint. Each page only supplies a model id and its clinical framing.
-- **Small, honest models.** Each model is trained here on a public dataset of 100 MB or less and exported to ONNX at a few MB. The server only needs `onnxruntime`. Test-set metrics are shown next to every prediction, and the UI never invents a number.
-- **Explainable by default.** Classifiers use a global-average-pool and linear head, so the server can return an exact class activation map (CAM) with every prediction.
+- **Unified clinical workspaces.** Five imaging classifiers share one illustrated Medical Imaging hub (`Imaging.tsx` + `ClassifierWorkbench.tsx`); ECG & EEG share one Signal Analysis studio (`Signals.tsx`); Heart & Stroke share one Risk Prediction workspace (`Risk.tsx` + `RiskCalculator.tsx`).
+- **Honest evaluation & scientific restraint.** Held-out test metrics, confusion matrices, calibration plots, and per-class weak spots are surfaced explicitly and distinguished from single-case prediction probabilities. Synthetic signals and planned integrations are clearly badged.
+- **Local-first privacy.** Vision ONNX models, logistic risk calculators, and patient SQLite records run completely on-device.
 
-## Information architecture
+## Completed Milestones
 
-| Section | Tool | Backed by |
-| --- | --- | --- |
-| Overview | Home, Model registry | Server stats, model cards |
-| Patients | Patient records, analysis history | Server SQLite |
-| Cardiology | ECG monitor | Signal generator (done) |
-| | Heart failure risk | Tabular model, heart-failure-prediction (918 patients) |
-| Pulmonology | Chest X-ray pneumonia screen | CNN, PneumoniaMNIST 128 px |
-| Neurology | EEG monitor | Signal generator (done) |
-| | Brain MRI tumour classifier | CNN, Brain Tumor Classification (MRI), 4 classes |
-| | Stroke risk | Tabular model, stroke-prediction-dataset |
-| Radiology | Breast ultrasound classifier | CNN, BreastMNIST 128 px |
-| Pathology | Blood cell classifier | CNN, BloodMNIST, 8 cell types |
-| | Report summariser | Groq, via `/api/chat` infrastructure |
-| Dermatology | Skin lesion classifier | CNN, DermaMNIST 64 px (HAM10000), 7 classes |
-| Assistant | Chat | Groq (done) |
+1. **Vision models (done):** Five MobileNetV3-Small ONNX classifiers with exact CAM attention attribution (`brain`, `pneumonia`, `breast`, `blood`, `skin`).
+2. **Risk models (done):** Heart disease & stroke L2-regularized logistic regression calculators with exact log-odds factor decomposition and test-set calibration curves.
+3. **Patients & history (done):** Local SQLite store for patient demographics, clinical notes, and server-verified saved analyses with flagging and JSON backup export.
+4. **EIR Rebrand & Complete Redesign (done):** Full transition from GAIA to **EIR — Intelligence for Life** with custom vector emblem, Tauri desktop icons, 14 bespoke WebP anatomical/specialty illustrations, Manrope + Inter typography, Ivory-Indigo-Violet design system (Light + optional Dark mode), `Ctrl+K` Command Palette, contextual EIR Assistant, categorized Settings, and removal of legacy static hackathon stubs.
 
-Removed as duplicates or empty: Cardiology "Imaging Utility" (the same file as Pulmonology's), Pulmonology "Heart Risk Prediction" (a cardiology page), and the empty Diagnosis, Symptom AI and Monitoring stubs. Their purpose is covered by Chat and analysis history.
+## Next Milestones
 
-## Milestones
-
-1. **Vision models** (done). Training pipeline, five CNNs, `/api/models` and `/api/models/<id>/predict` with CAM, the shared workbench, the five classifier pages, the model registry page, and navigation cleanup.
-2. **Risk models** (done). Heart failure and stroke risk, with per-feature contributions from the linear models.
-3. **Patients and history** (done). Server-side SQLite for patients and saved analyses, an analysis history page, and Home stats computed from real data.
-4. **Reports.** A Groq-written report from a saved analysis, plus the pathology report summariser.
+5. **Tauri Python sidecar packaging:** Bundle or launch `server/app.py` automatically from Tauri for one-click standalone desktop distribution.
+6. **Clinical report generation:** Export structured PDF summaries from saved patient imaging & risk analyses (with optional EIR Assistant drafting).
+7. **Real physiological file parsers:** Add EDF/WFDB importers for real clinical EEG/ECG recordings alongside the existing CSV/TXT inspector.
