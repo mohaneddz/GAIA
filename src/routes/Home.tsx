@@ -47,35 +47,35 @@ import { fetchModels } from "@/lib/visionApi"
 const FEATURE_CARDS = [
   {
     title: "ECG Analysis",
-    description: "Inspect 9-lead cardiac waveforms and beat-to-beat HRV metrics.",
+    description: "9-lead cardiac waveforms & HRV metrics.",
     to: "/signals?mode=ecg",
     image: "/assets/eir/card-ecg.webp",
     icon: HeartPulse,
   },
   {
     title: "EEG Analysis",
-    description: "Explore 12-channel neural rhythms and spectral band power.",
+    description: "12-channel rhythms & FFT band power.",
     to: "/signals?mode=eeg",
     image: "/assets/eir/card-eeg.webp",
     icon: Brain,
   },
   {
     title: "Imaging Analysis",
-    description: "Run five ONNX vision models with CAM attention heatmaps.",
+    description: "Five ONNX models with CAM heatmaps.",
     to: "/imaging",
     image: "/assets/eir/modality-mri.webp",
     icon: Layers,
   },
   {
     title: "Risk Prediction",
-    description: "Score heart disease and stroke risk with log-odds drivers.",
+    description: "Heart & stroke scores with log-odds.",
     to: "/risk",
     image: "/assets/eir/card-lungs.webp",
     icon: ShieldCheck,
   },
   {
     title: "EIR Assistant",
-    description: "Ask clinical questions or discuss saved patient findings.",
+    description: "Clinical Q&A with patient context.",
     to: "/assistant",
     image: "/assets/eir/card-assistant-wave.webp",
     icon: Sparkles,
@@ -242,19 +242,17 @@ export default function Home() {
                     "linear-gradient(180deg, rgba(11,15,36,0.12) 0%, rgba(16,22,58,0.58) 54%, rgba(11,15,36,0.92) 100%)",
                 }}
               />
-              <div className="relative z-10 flex items-end justify-between gap-2">
-                <div className="min-w-0 space-y-1">
-                  <div className="flex items-center gap-1.5">
-                    <Icon className="h-4 w-4 shrink-0 text-[#C7C9FF]" />
-                    <h3 className="font-display truncate text-[15px] font-bold tracking-tight text-white">
-                      {card.title}
-                    </h3>
-                  </div>
-                  <p className="line-clamp-2 text-[11.5px] leading-snug text-[#D3DAFF]">{card.description}</p>
+              <span className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#2B31A8] shadow-xs transition-transform duration-200 group-hover:translate-x-0.5">
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+              <div className="relative z-10 min-w-0 space-y-1">
+                <div className="flex items-center gap-1.5">
+                  <Icon className="h-4 w-4 shrink-0 text-[#C7C9FF]" />
+                  <h3 className="font-display text-[15px] font-bold tracking-tight text-white">
+                    {card.title}
+                  </h3>
                 </div>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/95 text-[#2B31A8] shadow-xs transition-transform duration-200 group-hover:translate-x-0.5">
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </span>
+                <p className="text-[11.5px] leading-snug text-[#D3DAFF]">{card.description}</p>
               </div>
             </Link>
           )

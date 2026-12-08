@@ -47,25 +47,25 @@ export function StatCard({ icon: Icon, label, value, hint, tone = "indigo", to, 
   const content = (
     <div
       className={cn(
-        "eir-card group flex items-center gap-4 px-4 py-4 transition-all duration-200",
+        "eir-card group flex flex-col justify-between gap-2.5 px-4 py-3.5 transition-all duration-200",
         to && "cursor-pointer hover:-translate-y-0.5 hover:border-[#B6BEFF] hover:shadow-[0_14px_30px_-14px_rgba(74,76,224,0.28)]",
         className,
       )}
     >
-      <div className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border", styles.box)}>
-        <Icon className={cn("h-5 w-5", styles.icon)} />
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-xs font-medium text-muted-foreground">{label}</p>
-        <div className="mt-0.5 flex items-baseline gap-2">
-          <span className="font-display text-2xl font-extrabold tabular-nums tracking-tight text-foreground">
-            {value ?? "—"}
-          </span>
-          {hint && <span className="truncate text-xs font-medium text-muted-foreground">{hint}</span>}
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-medium leading-tight text-muted-foreground">{label}</p>
+        <div className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border", styles.box)}>
+          <Icon className={cn("h-4 w-4", styles.icon)} />
         </div>
+      </div>
+      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <span className="font-display text-2xl font-extrabold tabular-nums tracking-tight text-foreground leading-none">
+          {value ?? "—"}
+        </span>
+        {hint && <span className="text-[11px] font-medium text-muted-foreground">{hint}</span>}
       </div>
     </div>
   )
 
-  return to ? <Link to={to} className="block">{content}</Link> : content
+  return to ? <Link to={to} className="block h-full">{content}</Link> : content
 }

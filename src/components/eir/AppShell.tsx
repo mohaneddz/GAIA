@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
 import { getCurrentWindow } from "@tauri-apps/api/window"
 import { listen } from "@tauri-apps/api/event"
@@ -160,10 +160,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openPopover, setOpenPopover] = useState<"alerts" | "help" | null>(null)
+  const mainRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     setMobileOpen(false)
     setOpenPopover(null)
+    mainRef.current?.scrollTo({ top: 0 })
   }, [pathname])
 
   const sidebarContent = (isCompact: boolean) => (
@@ -487,7 +489,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </header>
 
         {/* Scrollable Workspace Content */}
-        <main className="flex-1 overflow-y-auto">
+        <main ref={mainRef} className="flex-1 overflow-y-auto">
           <div className="eir-page-container mx-auto flex w-full max-w-[1440px] flex-col gap-6 p-5 sm:p-7">
             {children}
           </div>
