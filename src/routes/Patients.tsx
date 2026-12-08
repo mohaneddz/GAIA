@@ -224,12 +224,12 @@ function PatientDetailPanel({
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-xl border border-border/70 bg-muted/35 p-3">
               <p className="text-[11px] font-medium text-muted-foreground">Age</p>
-              <p className="mt-0.5 font-display text-lg font-bold text-foreground">{age !== null ? `${age} y` : "—"}</p>
+              <p className="mt-0.5 font-display text-lg font-bold text-foreground">{age !== null ? `${age} y` : "--"}</p>
             </div>
             <div className="rounded-xl border border-border/70 bg-muted/35 p-3">
               <p className="text-[11px] font-medium text-muted-foreground">Sex</p>
               <p className="mt-0.5 font-display text-lg font-bold text-foreground">
-                {patient.sex ? sexLabel[patient.sex] : "—"}
+                {patient.sex ? sexLabel[patient.sex] : "--"}
               </p>
             </div>
             <div className="rounded-xl border border-border/70 bg-muted/35 p-3">
@@ -559,7 +559,7 @@ export default function Patients() {
                           </div>
                         </td>
                         <td className="py-2.5 pr-3 text-xs text-muted-foreground whitespace-nowrap">
-                          {[age !== null ? `${age} y` : "—", patient.sex ?? ""].filter(Boolean).join(" · ")}
+                          {[age !== null ? `${age} y` : "--", patient.sex ?? ""].filter(Boolean).join(" · ")}
                         </td>
                         <td className="py-2.5 pr-3 text-center text-xs font-semibold tabular-nums text-foreground">
                           {patient.analysisCount}

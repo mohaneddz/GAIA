@@ -108,7 +108,7 @@ const MODALITIES: ModalityConfig[] = [
       "Surfacing meaningful probability mass on melanoma or basal cell carcinoma even when another class ranks first.",
     ],
     limits: [
-      "Dermatoscopy only — smartphone photos and clinical close-ups are out-of-distribution.",
+      "Dermatoscopy only. Smartphone photos and clinical close-ups are out-of-distribution.",
       "Roughly two-thirds of training images are benign nevi, and lighter skin phototypes dominate HAM10000.",
       "Review per-class melanoma recall in Performance & Matrix before relying on a negative result. Source resolution is 64 px.",
     ],

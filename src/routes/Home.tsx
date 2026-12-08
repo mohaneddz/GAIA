@@ -150,7 +150,7 @@ export default function Home() {
           <PageHeader
             title={greetingForHour()}
             accentTitle={doctorLabel}
-            subtitle="Intelligence for Life — unified local AI analysis for medical imaging, physiological signals, and clinical risk."
+            subtitle="Intelligence for Life. Unified local AI analysis for medical imaging, physiological signals, and clinical risk."
           />
 
           <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">

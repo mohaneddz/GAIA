@@ -1,6 +1,6 @@
 <h1 style="font-family: Manrope, Inter, Arial, sans-serif; font-size: 36px; color: #4349DF; display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #7C5CFF; padding-bottom: 10px;">
   <img src="public/assets/eir/eir-app-icon.png" alt="EIR Icon" style="height: 54px; width: 54px; object-fit: contain; border-radius: 12px;">
-  EIR — Intelligence for Life
+  EIR | Intelligence for Life
 </h1>
 
 **EIR** (formerly GAIA) is a local-first medical AI desktop workspace built with **Tauri 2 + React + TypeScript + Vite** and a **Python / Flask / ONNX Runtime** local inference server. Named after the Norse figure associated with healing, EIR unifies patient records, multi-modality medical image classification, cardiovascular risk scoring, physiological signal inspection, and a conversational clinical assistant inside one cohesive clinical interface.
@@ -91,7 +91,7 @@ Both models run directly from exported JSON coefficients without scikit-learn an
 
 ### Signals, Records, and EIR Assistant
 
-- **Signal Analysis (`/signals`):** Streams 9-lead synthetic ECG and 12-channel synthetic EEG windows from `/api/ecg` & `/api/eeg` with interactive generator parameters (`hr`, `hrv`, `duration`), measured R-peak vitals (`heartRate`, `rrMeanMs`, `rrStdMs`, `beatCount`), Hann-windowed FFT spectral band powers (Delta–Gamma), session snapshots, and an in-browser CSV/TXT waveform inspector — clearly badged as synthetic rather than clinical diagnosis.
+- **Signal Analysis (`/signals`):** Streams 9-lead synthetic ECG and 12-channel synthetic EEG windows from `/api/ecg` & `/api/eeg` with interactive generator parameters (`hr`, `hrv`, `duration`), measured R-peak vitals (`heartRate`, `rrMeanMs`, `rrStdMs`, `beatCount`), Hann-windowed FFT spectral band powers (Delta-Gamma), session snapshots, and an in-browser CSV/TXT waveform inspector, clearly badged as synthetic rather than clinical diagnosis.
 - **Patients & History (`/patients`, `/history`):** Stored locally in SQLite (`server/data/eir.sqlite3` or existing `gaia.sqlite3`; override with `EIR_DB` / `GAIA_DB`). Server-side summary derivation and attention flagging.
 - **EIR Assistant (`/assistant`):** Server-side Groq chat proxy (`POST /api/chat`) supporting optional linked patient demographics, notes, and saved analysis results as context.
 

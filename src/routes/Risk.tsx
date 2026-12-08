@@ -45,7 +45,7 @@ const RISK_WORKFLOWS: {
       "Demonstrating how individual risk factors shift log-odds in a low-prevalence outcome dataset.",
     ],
     limits: [
-      "The public dataset records whether a stroke has already occurred, not prospective future incidence — interpret output as cross-sectional association, not a 10-year forecast.",
+      "The public dataset records whether a stroke has already occurred, not prospective future incidence. Interpret output as cross-sectional association, not a 10-year forecast.",
       "Only ~5% of records in the dataset had a stroke, so predicted probabilities are generally low and threshold sensitivity is modest.",
       "Atrial fibrillation, lipid profile, and prior TIA are absent from the dataset. Use validated tools such as CHA₂DS₂-VASc or QRISK clinically.",
     ],

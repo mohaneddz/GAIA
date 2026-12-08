@@ -69,7 +69,7 @@ export default function Settings() {
       const [patients, analyses] = await Promise.all([listPatients(), listAnalyses({ limit: 500 })])
       const payload = {
         exportedAt: new Date().toISOString(),
-        application: "EIR — Intelligence for Life",
+        application: "EIR: Intelligence for Life",
         profile,
         patients,
         analyses,
@@ -475,7 +475,7 @@ export default function Settings() {
               <div className="rounded-xl border border-border bg-muted/35 p-3.5">
                 <p className="text-[11px] font-medium text-muted-foreground">Vision & Risk API</p>
                 <p className="mt-1 font-display text-sm font-bold text-foreground">
-                  {server.online ? "Connected (/api/models, /api/risk)" : "Unreachable — run python server/app.py"}
+                  {server.online ? "Connected (/api/models, /api/risk)" : "Unreachable (run python server/app.py)"}
                 </p>
               </div>
               <div className="rounded-xl border border-border bg-muted/35 p-3.5">
@@ -491,7 +491,7 @@ export default function Settings() {
             <div>
               <h2 className="font-display text-lg font-bold text-foreground">External Clinical Connectors</h2>
               <p className="text-xs text-muted-foreground">
-                Future roadmap capabilities — not active in this local research prototype.
+                Future roadmap capabilities, not active in this local research prototype.
               </p>
             </div>
             <ul className="space-y-2.5 text-xs">

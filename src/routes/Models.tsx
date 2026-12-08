@@ -159,7 +159,7 @@ export default function Models() {
         <div className="xl:col-span-5">
           <HeroBanner
             title="Clinical AI Model Registry"
-            description="Inspect model architectures, confusion matrices, calibration plots, and training splits — all evaluated locally on unseen test partitions."
+            description="Inspect model architectures, confusion matrices, calibration plots, and training splits, all evaluated locally on unseen test partitions."
             image="/assets/eir/hero-models.webp"
             badge="Transparent Evaluation Cards"
             compact
@@ -438,7 +438,7 @@ export default function Models() {
                             <tr key={row.name}>
                               <td className="px-4 py-2.5 font-semibold text-foreground">{row.name}</td>
                               <td className="px-4 py-2.5 text-muted-foreground">
-                                {selected.card.classes[idx]?.description ?? "—"}
+                                {selected.card.classes[idx]?.description ?? "--"}
                               </td>
                               <td className="px-4 py-2.5 text-right tabular-nums">{percent(row.precision)}</td>
                               <td className="px-4 py-2.5 text-right tabular-nums">{percent(row.recall)}</td>

@@ -13,7 +13,7 @@ EIR evolved from a 6-hour hackathon prototype ("GAIA / AI4HEALTH") into a cohesi
 1. **Vision models (done):** Five MobileNetV3-Small ONNX classifiers with exact CAM attention attribution (`brain`, `pneumonia`, `breast`, `blood`, `skin`).
 2. **Risk models (done):** Heart disease & stroke L2-regularized logistic regression calculators with exact log-odds factor decomposition and test-set calibration curves.
 3. **Patients & history (done):** Local SQLite store for patient demographics, clinical notes, and server-verified saved analyses with flagging and JSON backup export.
-4. **EIR Rebrand & Complete Redesign (done):** Full transition from GAIA to **EIR — Intelligence for Life** with custom vector emblem, Tauri desktop icons, 14 bespoke WebP anatomical/specialty illustrations, Manrope + Inter typography, Ivory-Indigo-Violet design system (Light + optional Dark mode), `Ctrl+K` Command Palette, contextual EIR Assistant, categorized Settings, and removal of legacy static hackathon stubs.
+4. **EIR Rebrand & Complete Redesign (done):** Full transition from GAIA to **EIR (Intelligence for Life)** with custom vector emblem, Tauri desktop icons, 14 bespoke WebP anatomical/specialty illustrations, Manrope + Inter typography, Ivory-Indigo-Violet design system (Light + optional Dark mode), `Ctrl+K` Command Palette, contextual EIR Assistant, categorized Settings, and removal of legacy static hackathon stubs.
 
 ## Next Milestones
 

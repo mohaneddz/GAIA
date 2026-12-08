@@ -442,7 +442,7 @@ export default function Signals({ initialMode = "both" }: { initialMode?: ViewMo
           <Info className="h-4 w-4 shrink-0" />
           <span>
             <strong>Simulated signal mode:</strong> Live ECG &amp; EEG waveforms come from EIR&apos;s local synthetic physiological generator (
-            <code className="font-mono">/api/ecg</code> &amp; <code className="font-mono">/api/eeg</code>) for visualization and workflow testing — not a clinical diagnostic monitor.
+            <code className="font-mono">/api/ecg</code> &amp; <code className="font-mono">/api/eeg</code>) for visualization and workflow testing, not a clinical diagnostic monitor.
           </span>
         </div>
         <StatusBadge tone="prototype">Synthetic Signal</StatusBadge>
@@ -695,10 +695,10 @@ export default function Signals({ initialMode = "both" }: { initialMode?: ViewMo
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { label: "Heart Rate", value: ecg?.vitals.heartRate !== null && ecg ? `${ecg.vitals.heartRate}` : "—", unit: "bpm" },
-                { label: "Mean R-R", value: ecg?.vitals.rrMeanMs !== null && ecg ? `${ecg.vitals.rrMeanMs}` : "—", unit: "ms" },
-                { label: "R-R Std (HRV)", value: ecg?.vitals.rrStdMs !== null && ecg ? `${ecg.vitals.rrStdMs}` : "—", unit: "ms" },
-                { label: "Detected Beats", value: ecg ? `${ecg.vitals.beatCount}` : "—", unit: `in ${duration}s` },
+                { label: "Heart Rate", value: ecg?.vitals.heartRate !== null && ecg ? `${ecg.vitals.heartRate}` : "--", unit: "bpm" },
+                { label: "Mean R-R", value: ecg?.vitals.rrMeanMs !== null && ecg ? `${ecg.vitals.rrMeanMs}` : "--", unit: "ms" },
+                { label: "R-R Std (HRV)", value: ecg?.vitals.rrStdMs !== null && ecg ? `${ecg.vitals.rrStdMs}` : "--", unit: "ms" },
+                { label: "Detected Beats", value: ecg ? `${ecg.vitals.beatCount}` : "--", unit: `in ${duration}s` },
               ].map((m) => (
                 <div key={m.label} className="rounded-xl border border-border/70 bg-muted/35 p-3.5 text-center">
                   <p className="text-[11px] font-medium text-muted-foreground">{m.label}</p>
@@ -721,7 +721,7 @@ export default function Signals({ initialMode = "both" }: { initialMode?: ViewMo
                 <p className="text-xs text-muted-foreground">Hann-windowed FFT relative band power across 12 channels</p>
               </div>
               <StatusBadge tone="info">
-                α/β Ratio: {eeg ? eeg.metrics.alphaBetaRatio.toFixed(2) : "—"}
+                α/β Ratio: {eeg ? eeg.metrics.alphaBetaRatio.toFixed(2) : "--"}
               </StatusBadge>
             </div>
 
@@ -745,14 +745,14 @@ export default function Signals({ initialMode = "both" }: { initialMode?: ViewMo
                 <div className="rounded-xl border border-border/70 bg-muted/35 p-3">
                   <p className="text-[11px] text-muted-foreground">Dominant Band</p>
                   <p className="font-display text-base font-bold text-foreground">
-                    {dominantBand ? `${dominantBand.label} (${dominantBand.pct}%)` : "—"}
+                    {dominantBand ? `${dominantBand.label} (${dominantBand.pct}%)` : "--"}
                   </p>
                   <p className="text-[11px] text-muted-foreground">{dominantBand?.range ?? ""}</p>
                 </div>
                 <div className="rounded-xl border border-border/70 bg-muted/35 p-3">
                   <p className="text-[11px] text-muted-foreground">Channel RMS Variability</p>
                   <p className="font-display text-base font-bold tabular-nums text-foreground">
-                    {eeg ? eeg.metrics.waveVariability.toFixed(3) : "—"}
+                    {eeg ? eeg.metrics.waveVariability.toFixed(3) : "--"}
                   </p>
                 </div>
               </div>

@@ -317,7 +317,7 @@ export default function ClassifierWorkbench({ modelId, useFor = [], limits = [] 
             <div className="flex items-start gap-2.5 rounded-2xl border border-[#DCE0FA] bg-[#F5F6FF] p-3.5 text-xs leading-relaxed text-[#2D357A] dark:border-[#2A3468] dark:bg-[#13193A] dark:text-[#C7C9FF]">
               <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#7C5CFF]" />
               <p>
-                <strong>About CAM Heatmaps:</strong> The Class Activation Map highlights image regions that most influenced the model&apos;s predicted class. It is a spatial <em>model attention attribution</em> visualization — not confirmed lesion segmentation or boundary measurement.
+                <strong>About CAM Heatmaps:</strong> The Class Activation Map highlights image regions that most influenced the model&apos;s predicted class. It is a spatial <em>model attention attribution</em> visualization, not confirmed lesion segmentation or boundary measurement.
               </p>
             </div>
 

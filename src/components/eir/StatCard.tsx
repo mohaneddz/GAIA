@@ -60,7 +60,7 @@ export function StatCard({ icon: Icon, label, value, hint, tone = "indigo", to, 
       </div>
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
         <span className="font-display text-2xl font-extrabold tabular-nums tracking-tight text-foreground leading-none">
-          {value ?? "—"}
+          {value ?? "--"}
         </span>
         {hint && <span className="text-[11px] font-medium text-muted-foreground">{hint}</span>}
       </div>
