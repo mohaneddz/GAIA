@@ -219,5 +219,5 @@ def risk_predict(model_id):
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("GAIA_SIGNAL_PORT", 5600))
+    port = int(os.environ.get("EIR_SIGNAL_PORT") or os.environ.get("GAIA_SIGNAL_PORT") or 5600)
     app.run(host="127.0.0.1", port=port, debug=os.environ.get("FLASK_DEBUG") == "1")

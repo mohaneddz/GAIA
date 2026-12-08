@@ -362,7 +362,7 @@ export default function Chat() {
                     }`}
                   >
                     {msg.role === "assistant" ? (
-                      <div className="prose prose-sm max-w-none dark:prose-invert prose-headings:font-display prose-headings:text-foreground prose-p:my-1.5 prose-ul:my-1.5 prose-li:my-0.5">
+                      <div className="eir-markdown text-sm leading-relaxed">
                         <ReactMarkdown>{msg.content}</ReactMarkdown>
                       </div>
                     ) : (

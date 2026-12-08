@@ -10,7 +10,7 @@ DEFAULT_MODEL = "openai/gpt-oss-120b"
 HISTORY_LIMIT = 12
 
 SYSTEM_PROMPT = (
-    "You are GAIA, an assistant inside a clinical dashboard used by doctors. "
+    "You are EIR, a clinical AI assistant inside the EIR medical workspace (Intelligence for Life) used by clinicians. "
     "Answer concisely in markdown, using headings to separate sections and about three lines per section. "
     "Use few emojis. You are not a substitute for clinical judgement; say so when a question needs a clinician."
 )
@@ -42,7 +42,7 @@ def post_json(url, payload, api_key):
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
-            "User-Agent": "gaia-signal-server",
+            "User-Agent": "eir-inference-server",
         },
     )
     with urllib.request.urlopen(request, timeout=60) as response:

@@ -6,7 +6,9 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-DB_PATH = Path(os.environ.get("GAIA_DB", Path(__file__).resolve().parent / "data" / "gaia.sqlite3"))
+_DATA_DIR = Path(__file__).resolve().parent / "data"
+_DEFAULT_DB = _DATA_DIR / "gaia.sqlite3" if (_DATA_DIR / "gaia.sqlite3").exists() else _DATA_DIR / "eir.sqlite3"
+DB_PATH = Path(os.environ.get("EIR_DB") or os.environ.get("GAIA_DB") or _DEFAULT_DB)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS patients (

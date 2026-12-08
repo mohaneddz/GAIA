@@ -8,13 +8,20 @@ It pairs a multi-specialty clinical dashboard with a small Python server that ge
 
 ---
 
-## Screenshot
+## Screenshots
 
-<p align="center">
-  <img src="docs/screenshots/clinic-overview.png" alt="GAIA clinic overview with patient, analysis and review counts, analyses per day, and flagged results" width="100%">
-</p>
-
----
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/02_patients_management.png" width="260"/><br/>Patients Management</td>
+    <td align="center"><img src="screenshots/03_cardiology_ecg_ai.png" width="260"/><br/>Cardiology ECG AI</td>
+    <td align="center"><img src="screenshots/05_neurology_eeg.png" width="260"/><br/>Neurology EEG</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/07_ai_clinical_chat.png" width="260"/><br/>AI Clinical Chat</td>
+    <td align="center"><img src="screenshots/08_settings.png" width="260"/><br/>Settings</td>
+    <td></td>
+  </tr>
+</table>
 
 ## Tech Used
 
