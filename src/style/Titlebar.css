@@ -1,31 +1,20 @@
-.titlebar {
-  height: 30px;
-  user-select: none;
-  display: flex;
-  justify-content: flex-end;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  width: 100px;
-  margin-left: auto;
-}
-
-.titlebar-button {
+.eir-window-btn {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
-  width: 30px;
-  height: 30px;
-  user-select: none;
-  -webkit-user-select: none;
-  /* filter: invert(1); */
-  z-index: 1000;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--muted-foreground);
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
-.titlebar-button:hover {
-  background: #5a77a2;
-  filter: invert(0.8);
-  z-index: 1000;
+.eir-window-btn:hover {
+  background-color: var(--secondary);
+  color: var(--foreground);
+}
+
+.eir-window-btn-close:hover {
+  background-color: #EF4444;
+  color: #ffffff;
 }

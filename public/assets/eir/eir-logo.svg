@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="eir-head" x1="22" y1="8" x2="42" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A6CFF" />
+      <stop offset="55%" stop-color="#5B54EE" />
+      <stop offset="100%" stop-color="#3B42C8" />
+    </linearGradient>
+    <linearGradient id="eir-left" x1="6" y1="22" x2="34" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4DA8FF" />
+      <stop offset="48%" stop-color="#5D55EF" />
+      <stop offset="100%" stop-color="#2B31A8" />
+    </linearGradient>
+    <linearGradient id="eir-right" x1="58" y1="22" x2="30" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9B7BFF" />
+      <stop offset="52%" stop-color="#6953EC" />
+      <stop offset="100%" stop-color="#2B31A8" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="17.5" r="8.5" fill="url(#eir-head)" />
+  <path
+    d="M30.5 55C18.5 51 9.5 40.5 7.5 26.2C7.2 24.1 9.1 22.6 11.1 23.4C21.2 27.4 28.4 36.2 31.2 48.2C31.7 50.6 31.6 53.3 30.5 55Z"
+    fill="url(#eir-left)"
+  />
+  <path
+    d="M33.5 55C45.5 51 54.5 40.5 56.5 26.2C56.8 24.1 54.9 22.6 52.9 23.4C42.8 27.4 35.6 36.2 32.8 48.2C32.3 50.6 32.4 53.3 33.5 55Z"
+    fill="url(#eir-right)"
+  />
+</svg>

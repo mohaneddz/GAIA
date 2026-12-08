@@ -1,25 +1,100 @@
-body{
-  font-size: 16px;
-  background: linear-gradient(to bottom right, #dadcdd, #e0f2fe);
+/* EIR Clinical Workspace Surfaces & Utilities */
+
+.eir-canvas {
+  background:
+    radial-gradient(60% 42% at 86% 6%, rgba(124, 92, 255, 0.12) 0%, rgba(124, 92, 255, 0) 70%),
+    radial-gradient(50% 40% at 12% 90%, rgba(77, 168, 255, 0.11) 0%, rgba(77, 168, 255, 0) 70%),
+    linear-gradient(160deg, #F6F8FF 0%, #EFF2FF 52%, #F4F5FF 100%);
 }
 
-main{
-  background: linear-gradient(to bottom right, #c2d2e1, #97acba);
+.dark .eir-canvas {
+  background:
+    radial-gradient(55% 38% at 86% 6%, rgba(124, 92, 255, 0.18) 0%, rgba(124, 92, 255, 0) 70%),
+    radial-gradient(48% 36% at 10% 90%, rgba(77, 168, 255, 0.12) 0%, rgba(77, 168, 255, 0) 70%),
+    linear-gradient(160deg, #090D1F 0%, #0D132B 52%, #0A0E22 100%);
 }
 
+.eir-sidebar-surface {
+  background: linear-gradient(180deg, rgba(250, 251, 255, 0.96) 0%, rgba(242, 244, 255, 0.95) 100%);
+}
+
+.dark .eir-sidebar-surface {
+  background: linear-gradient(180deg, rgba(13, 18, 41, 0.98) 0%, rgba(10, 14, 34, 0.98) 100%);
+}
+
+.eir-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(210, 215, 248, 0.72);
+  border-radius: 1.125rem;
+  box-shadow: 0 10px 30px -14px rgba(43, 49, 168, 0.13);
+}
+
+.dark .eir-card {
+  background: rgba(18, 24, 52, 0.82);
+  border: 1px solid rgba(64, 76, 138, 0.42);
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.55);
+}
+
+.eir-nav-active {
+  background: linear-gradient(135deg, #4349DF 0%, #7C5CFF 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px rgba(74, 76, 224, 0.52);
+}
+
+.eir-gradient-btn {
+  background: linear-gradient(135deg, #4349DF 0%, #7C5CFF 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px rgba(74, 76, 224, 0.45);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.eir-gradient-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 22px -6px rgba(74, 76, 224, 0.58);
+}
+
+.eir-gradient-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.eir-text-gradient {
+  background: linear-gradient(135deg, #2B31A8 0%, #5B52EC 50%, #7C5CFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .eir-text-gradient {
+  background: linear-gradient(135deg, #8EA2FF 0%, #A78BFA 60%, #4DA8FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Refined scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0e1700;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #13afd27a;
-  border-radius: 4px;
+  background-color: rgba(91, 82, 236, 0.24);
+  border-radius: 9999px;
 }
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(91, 82, 236, 0.45);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -29,4 +104,8 @@ main{
   scrollbar-width: none;
 }
 
-
+/* Compact UI density preference */
+[data-density="compact"] .eir-page-container {
+  padding: 1.25rem;
+  gap: 1.125rem;
+}
