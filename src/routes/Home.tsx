@@ -70,7 +70,7 @@ const FEATURE_CARDS = [
     title: "Risk Prediction",
     description: "Heart & stroke scores with log-odds.",
     to: "/risk",
-    image: "/assets/eir/card-lungs.webp",
+    image: "/assets/eir/hero-anatomy-heart.webp",
     icon: ShieldCheck,
   },
   {
