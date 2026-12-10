@@ -1,3 +1,5 @@
+![GAIA cover](screenshots/cover.avif)
+
 <h1 style="font-family: Manrope, Inter, Arial, sans-serif; font-size: 36px; color: #4349DF; display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #7C5CFF; padding-bottom: 10px;">
   <img src="public/assets/eir/eir-app-icon.png" alt="EIR Icon" style="height: 54px; width: 54px; object-fit: contain; border-radius: 12px;">
   EIR | Intelligence for Life
