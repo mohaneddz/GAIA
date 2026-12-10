@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import { AlertTriangle, CheckCircle2, ClipboardList, Filter, Search } from "lucide-react"
 
+import { HeroBanner } from "@/components/eir/HeroBanner"
 import { PageHeader } from "@/components/eir/PageHeader"
 import { StatCard } from "@/components/eir/StatCard"
 import { Input } from "@/components/ui/input"
@@ -75,11 +76,24 @@ export default function History() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="Analysis"
-        accentTitle="History & Reports"
-        subtitle="Complete archive of saved medical imaging classifications and cardiovascular risk predictions."
-      />
+      <section className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+        <div className="flex flex-col justify-center xl:col-span-6">
+          <PageHeader
+            title="Analysis"
+            accentTitle="History & Reports"
+            subtitle="Complete archive of saved medical imaging classifications and cardiovascular risk predictions."
+          />
+        </div>
+        <div className="xl:col-span-6">
+          <HeroBanner
+            title="Your Analysis Archive"
+            description="Find saved imaging and risk results, review flagged cases, and return to patient records."
+            image="/assets/eir/hero-models.webp"
+            badge="Saved Results"
+            compact
+          />
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard icon={ClipboardList} label="Loaded Results" value={analyses ? filtered.length : null} tone="indigo" />
