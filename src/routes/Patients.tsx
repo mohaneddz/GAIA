@@ -413,7 +413,7 @@ export default function Patients() {
           <HeroBanner
             title="Unified Patient Records"
             description="Organize patient demographics, clinical notes, and saved AI imaging or risk results in a private local SQLite store."
-            image="/assets/eir/hero-anatomy-heart.webp"
+            image="/assets/eir/hero-patients.webp"
             badge="Local SQLite Store"
             compact
             className="h-full"
