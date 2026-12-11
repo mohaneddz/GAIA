@@ -88,7 +88,7 @@ export default function History() {
           <HeroBanner
             title="Your Analysis Archive"
             description="Find saved imaging and risk results, review flagged cases, and return to patient records."
-            image="/assets/eir/hero-models.webp"
+            image="/assets/eir/hero-history.webp"
             badge="Saved Results"
             compact
           />
